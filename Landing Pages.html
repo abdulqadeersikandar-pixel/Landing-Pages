@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #1a1a26;
+      --border: #2a2a3e;
+      --accent1: #7c6af7;
+      --accent2: #f76a6a;
+      --accent3: #6af7c3;
+      --text: #e8e6ff;
+      --muted: #7a7899;
+      --radius: 16px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── LANDING PAGE ─── */
+    #landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #landing.exit {
+      opacity: 0;
+      transform: translateY(-30px);
+      pointer-events: none;
+    }
+
+    .hero-section {
+      padding: 80px 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247,106,106,0.1) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent1);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-title span { color: var(--accent1); }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .projects-count {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 20px 60px 30px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .projects-count strong { color: var(--accent3); }
+
+    /* Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      padding: 0 60px 80px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease, border-color 0.3s;
+      opacity: 0;
+      animation: cardIn 0.6s forwards;
+    }
+    .project-card:nth-child(1) { animation-delay: 0.5s; }
+    .project-card:nth-child(2) { animation-delay: 0.62s; }
+    .project-card:nth-child(3) { animation-delay: 0.74s; }
+    .project-card:nth-child(4) { animation-delay: 0.86s; }
+    .project-card:nth-child(5) { animation-delay: 0.98s; }
+    .project-card:nth-child(6) { animation-delay: 1.1s; }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+    .project-card:hover .card-thumb img { transform: scale(1.06); }
+    .project-card:hover .card-arrow { transform: translate(3px,-3px); opacity: 1; }
+
+    .card-thumb {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .card-thumb .badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .card-thumb .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,0.7) 0%, transparent 50%);
+      transition: opacity 0.3s;
+    }
+
+    .card-body { padding: 22px 24px 24px; }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .card-arrow {
+      font-size: 20px;
+      opacity: 0.4;
+      transition: transform 0.3s ease, opacity 0.3s;
+      color: var(--accent1);
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .card-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 16px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Color accents per card */
+    .c-netflix .card-icon { background: rgba(229,9,20,0.15); }
+    .c-amazon .card-icon { background: rgba(0,163,224,0.15); }
+    .c-instagram .card-icon { background: rgba(225,48,108,0.15); }
+    .c-twitter .card-icon { background: rgba(255,255,255,0.1); }
+    .c-whatsapp .card-icon { background: rgba(37,211,102,0.15); }
+    .c-shopping .card-icon { background: rgba(247,170,106,0.15); }
+    .c-ultraedit .card-icon { background: rgba(124,106,247,0.15); }
+
+    .project-card:hover.c-netflix { border-color: rgba(229,9,20,0.4); box-shadow: 0 30px 60px rgba(229,9,20,0.15); }
+    .project-card:hover.c-amazon { border-color: rgba(0,163,224,0.4); box-shadow: 0 30px 60px rgba(0,163,224,0.15); }
+    .project-card:hover.c-instagram { border-color: rgba(225,48,108,0.4); box-shadow: 0 30px 60px rgba(225,48,108,0.15); }
+    .project-card:hover.c-twitter { border-color: rgba(255,255,255,0.3); box-shadow: 0 30px 60px rgba(255,255,255,0.08); }
+    .project-card:hover.c-whatsapp { border-color: rgba(37,211,102,0.4); box-shadow: 0 30px 60px rgba(37,211,102,0.12); }
+    .project-card:hover.c-shopping { border-color: rgba(247,170,106,0.4); box-shadow: 0 30px 60px rgba(247,170,106,0.12); }
+    .project-card:hover.c-ultraedit { border-color: rgba(124,106,247,0.4); box-shadow: 0 30px 60px rgba(124,106,247,0.15); }
+
+    /* ─── PROJECT VIEW ─── */
+    #project-view {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #project-view.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .project-topbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+    .back-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .back-btn:hover {
+      background: var(--border);
+      border-color: var(--accent1);
+      transform: translateX(-2px);
+    }
+    .topbar-info {
+      display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;
+    }
+    .topbar-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .topbar-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .project-frame-wrap {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+    }
+    .project-frame-wrap iframe {
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+      transition: opacity 0.4s;
+    }
+    .frame-loader {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 5;
+      transition: opacity 0.4s;
+    }
+    .frame-loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-ring {
+      width: 48px; height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent1);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .loader-text { font-size: 13px; color: var(--muted); }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero-section { padding: 50px 24px 30px; }
+      .projects-count { padding: 10px 24px 20px; }
+      .projects-grid { padding: 0 16px 60px; grid-template-columns: 1fr; gap: 16px; }
+      .topbar-tag { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 38px; }
+      .project-topbar { padding: 10px 12px; gap: 10px; }
+      .back-btn { padding: 7px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ LANDING PAGE ══════════════════════ -->
+<div id="landing">
+  <div class="hero-section">
+    <p class="hero-label">Landing Pages</p>
+    <h1 class="hero-title">My<br /><span>Basic Landing Pages </span></h1>
+    <p class="hero-sub">A collection of web clones and interfaces built with HTML, CSS &amp; JavaScript.</p>
+  </div>
+  <p class="projects-count"><strong>6</strong> &nbsp;Projects &nbsp;·&nbsp; Click any card to open</p>
+
+  <div class="projects-grid">
+
+    <!-- Netflix -->
+    <div class="project-card c-netflix" onclick="openProject('netflix')">
+      <div class="card-thumb">
+        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=700&q=80" alt="Netflix" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Streaming</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-netflix">🎬</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">Netflix Clone</h3>
+        <p class="card-desc">Full landing page with hero, trending cards, FAQ section, and dark UI.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Dark UI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amazon Prime -->
+    <div class="project-card c-amazon" onclick="openProject('amazon')">
+      <div class="card-thumb">
+        <img src="https://variety.com/wp-content/uploads/2018/04/amazon-prime.jpg?w=942&h=530&crop=1" alt="Amazon Prime" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Streaming</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-amazon">▶️</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">Amazon Prime Video</h3>
+        <p class="card-desc">Prime Video landing with sign-in, free-trial CTA, and benefits section.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="project-card c-instagram" onclick="openProject('instagram')">
+      <div class="card-thumb">
+        <img src="https://images.macrumors.com/t/4f7q_1wFXgE7og9et0c2PDsOCSk=/2250x/article-new/2021/03/Instagram-Feature-1.jpg" alt="Instagram" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Social</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-instagram">📸</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">Instagram Login</h3>
+        <p class="card-desc">Pixel-perfect Instagram login page with phone mockup and footer links.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Login UI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Twitter / X -->
+    <div class="project-card c-twitter" onclick="openProject('twitter')">
+      <div class="card-thumb">
+        <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=700&q=80" alt="Twitter X" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Social</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-twitter">𝕏</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">Twitter / X</h3>
+        <p class="card-desc">X account creation page with Google/Apple sign-up and dark theme.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Auth UI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="project-card c-whatsapp" onclick="openProject('whatsapp')">
+      <div class="card-thumb">
+        <img src="https://images.unsplash.com/photo-1636751364472-12bfad09b451?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHdoYXRzYXBwJTIwZHB8ZW58MHx8MHx8fDA%3D" alt="WhatsApp" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Messaging</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-whatsapp">💬</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">WhatsApp Web</h3>
+        <p class="card-desc">WhatsApp Web link-device page with QR code and download section.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Web App</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping Mall -->
+    <div class="project-card c-shopping" onclick="openProject('shopping')">
+      <div class="card-thumb">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&q=80" alt="Shopping Mall" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">E-Commerce</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-shopping">🛍️</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">Shopping Mall</h3>
+        <p class="card-desc">Mall management system with shops, tenant registration &amp; reviews.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Forms</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UltraEdit -->
+    <div class="project-card c-ultraedit" onclick="openProject('ultraedit')">
+      <div class="card-thumb">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJcw_JSyNb80NU9ajd8QJBqXmCDhMloiBvsw&s" alt="UltraEdit" loading="lazy" />
+        <div class="overlay"></div>
+        <span class="badge">Software</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon c-ultraedit">⚡</div>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3 class="card-title">UltraEdit</h3>
+        <p class="card-desc">Download page clone with multilingual builds, newsletter &amp; footer.</p>
+        <div class="card-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Download</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ PROJECT VIEWER ══════════════════════ -->
+<div id="project-view">
+  <div class="project-topbar">
+    <button class="back-btn" onclick="closeProject()">← Back</button>
+    <div class="topbar-info">
+      <div class="topbar-icon" id="topbar-icon">🎬</div>
+      <span class="topbar-name" id="topbar-name">Netflix Clone</span>
+    </div>
+    <span class="topbar-tag" id="topbar-tag">Streaming</span>
+  </div>
+  <div class="project-frame-wrap">
+    <div class="frame-loader" id="frame-loader">
+      <div class="loader-ring"></div>
+      <p class="loader-text">Loading project…</p>
+    </div>
+    <iframe id="project-iframe" title="Project Preview" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+const projects = {
+  netflix: {
+    name: 'Netflix Clone',
+    icon: '🎬',
+    tag: 'Streaming',
+    html: getNetflix()
+  },
+  amazon: {
+    name: 'Amazon Prime Video',
+    icon: '▶️',
+    tag: 'Streaming',
+    html: getAmazon()
+  },
+  instagram: {
+    name: 'Instagram Login',
+    icon: '📸',
+    tag: 'Social',
+    html: getInstagram()
+  },
+  twitter: {
+    name: 'Twitter / X',
+    icon: '𝕏',
+    tag: 'Social',
+    html: getTwitter()
+  },
+  whatsapp: {
+    name: 'WhatsApp Web',
+    icon: '💬',
+    tag: 'Messaging',
+    html: getWhatsApp()
+  },
+  shopping: {
+    name: 'Shopping Mall',
+    icon: '🛍️',
+    tag: 'E-Commerce',
+    html: getShopping()
+  },
+  ultraedit: {
+    name: 'UltraEdit',
+    icon: '⚡',
+    tag: 'Software',
+    html: getUltraEdit()
+  }
+};
+
+function openProject(id) {
+  const p = projects[id];
+  document.getElementById('topbar-name').textContent = p.name;
+  document.getElementById('topbar-icon').textContent = p.icon;
+  document.getElementById('topbar-tag').textContent = p.tag;
+
+  const loader = document.getElementById('frame-loader');
+  const iframe = document.getElementById('project-iframe');
+  loader.classList.remove('hidden');
+
+  document.getElementById('landing').classList.add('exit');
+  document.getElementById('project-view').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  iframe.onload = () => {
+    setTimeout(() => loader.classList.add('hidden'), 300);
+  };
+  const blob = new Blob([p.html], {type: 'text/html'});
+  iframe.src = URL.createObjectURL(blob);
+}
+
+function closeProject() {
+  const view = document.getElementById('project-view');
+  const landing = document.getElementById('landing');
+  view.classList.remove('active');
+  landing.classList.remove('exit');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('project-iframe').src = 'about:blank';
+  }, 400);
+}
+
+/* ══ NETFLIX ══ */
+function getNetflix() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Netflix Clone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#000;color:#fff}
+nav{position:fixed;width:100%;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 5%;background:linear-gradient(to bottom,rgba(0,0,0,0.9),transparent);transition:background 0.3s}
+.nav-logo{color:#E50914;font-size:28px;font-weight:900;letter-spacing:-1px}
+.btnred{background:#E50914;color:#fff;border:none;padding:8px 20px;border-radius:4px;cursor:pointer;font-size:14px;font-weight:600;transition:background 0.2s}
+.btnred:hover{background:#b20710}
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=1400&q=80') center/cover no-repeat;filter:brightness(0.45)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:20px;animation:fadeUp 0.8s ease}
+.hero-content h1{font-size:clamp(28px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px}
+.hero-content h2{font-size:clamp(16px,2.5vw,24px);font-weight:400;margin-bottom:24px;opacity:0.9}
+.hero-content p{font-size:16px;margin-bottom:20px;opacity:0.8}
+.email-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.email-row input{background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.5);color:#fff;padding:14px 20px;width:320px;border-radius:4px;font-size:15px}
+.email-row input::placeholder{color:rgba(255,255,255,0.6)}
+.getstart{background:#E50914;color:#fff;border:none;padding:14px 28px;border-radius:4px;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.2s}
+.getstart:hover{background:#b20710;transform:scale(1.03)}
+.divider{height:8px;background:#333;margin-top:100px}
+section{background:#000;padding:60px 5%;color:#fff}
+section h2{font-size:clamp(22px,4vw,40px);font-weight:800;margin-bottom:30px}
+.trend-grid{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.trend-grid::-webkit-scrollbar{height:6px}
+.trend-grid::-webkit-scrollbar-thumb{background:#555;border-radius:3px}
+.trend-card{flex-shrink:0;width:180px;height:260px;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s}
+.trend-card:hover{transform:scale(1.06);box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+.trend-card img{width:100%;height:100%;object-fit:cover}
+.trend-card span{position:absolute;bottom:8px;left:8px;font-size:42px;font-weight:900;color:rgba(255,255,255,0.15);line-height:1;-webkit-text-stroke:2px rgba(255,255,255,0.4)}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.reason-card{background:linear-gradient(135deg,#1c1c1c,#2d1a3e);border-radius:12px;padding:28px 20px;border:1px solid #333;transition:transform 0.3s}
+.reason-card:hover{transform:translateY(-4px)}
+.reason-card h3{font-size:20px;margin-bottom:12px}
+.reason-card p{color:#aaa;font-size:14px;line-height:1.5}
+.faq-list{list-style:none}
+.faq-item{background:#2a2a2a;margin-bottom:8px;border-radius:4px;overflow:hidden;transition:background 0.2s}
+.faq-item summary{padding:20px 24px;cursor:pointer;font-size:18px;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.faq-item summary::after{content:'+';font-size:26px;transition:transform 0.3s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:4px 24px 20px;color:#aaa;font-size:15px;line-height:1.6}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:40px 0;color:#757575;font-size:13px}
+.footer-grid span{cursor:pointer;transition:color 0.2s}
+.footer-grid span:hover{color:#fff}
+footer{background:#000;padding:40px 5%;border-top:1px solid #333;color:#757575;font-size:13px}
+footer a{color:#757575;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.email-row{flex-direction:column;align-items:center}.email-row input{width:100%}.reasons{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">NETFLIX</div>
+  <button class="btnred">Sign In</button>
+</nav>
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Unlimited movies,<br/>TV shows, and more</h1>
+    <h2>Starts at Rs 250. Cancel anytime.</h2>
+    <p>Ready to watch? Enter your email to create or restart your membership.</p>
+    <div class="email-row">
+      <input type="email" placeholder="Email address"/>
+      <button class="getstart">Get Started &nbsp;›</button>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+<section>
+  <h2>Trending Now</h2>
+  <div class="trend-grid">
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&q=80" alt=""/><span>1</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=80" alt=""/><span>2</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=80" alt=""/><span>3</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=300&q=80" alt=""/><span>4</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=300&q=80" alt=""/><span>5</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=300&q=80" alt=""/><span>6</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=300&q=80" alt=""/><span>7</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&q=80" alt=""/><span>8</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=300&q=80" alt=""/><span>9</span></div>
+    <div class="trend-card"><img src="https://images.unsplash.com/photo-1620503374956-c942862f0372?w=300&q=80" alt=""/><span>10</span></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section>
+  <h2>More Reasons to Join</h2>
+  <div class="reasons">
+    <div class="reason-card"><h3>📺 Enjoy on your TV</h3><p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p></div>
+    <div class="reason-card"><h3>⬇️ Download &amp; go offline</h3><p>Save your favorites easily and always have something to watch.</p></div>
+    <div class="reason-card"><h3>🌍 Watch everywhere</h3><p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p></div>
+    <div class="reason-card"><h3>👶 Kids profiles</h3><p>Send kids on adventures with their favorite characters — free with your membership.</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <ul class="faq-list">
+    <details class="faq-item"><summary>What is Netflix?</summary><p>Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.</p></details>
+    <details class="faq-item"><summary>How much does Netflix cost?</summary><p>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from Rs 250 to Rs 800 a month.</p></details>
+    <details class="faq-item"><summary>Where can I watch?</summary><p>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device.</p></details>
+    <details class="faq-item"><summary>How do I cancel?</summary><p>Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks.</p></details>
+    <details class="faq-item"><summary>What can I watch on Netflix?</summary><p>Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more.</p></details>
+  </ul>
+</section>
+<footer>
+  <div class="footer-grid">
+    <span>FAQ</span><span>Investor Relations</span><span>Privacy</span><span>Speed Test</span>
+    <span>Help Center</span><span>Jobs</span><span>Cookie Preferences</span><span>Legal Notices</span>
+    <span>Account</span><span>Ways to Watch</span><span>Corporate Information</span><span>Only on Netflix</span>
+  </div>
+  <p>Netflix Pakistan</p>
+</footer>
+</body>
+</html>`; }
+
+/* ══ AMAZON PRIME ══ */
+function getAmazon() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Amazon Prime Video</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#0f171e;color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 4%;background:rgba(0,0,0,0.6);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)}
+.nav-brand{font-size:20px;font-weight:700;color:#00a8e1}
+.nav-select{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 12px;border-radius:4px;font-size:13px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;min-height:90vh;background:linear-gradient(135deg,#0f171e 55%,#1a3a50 100%);padding:60px 5%}
+.hero-left{flex:1;min-width:280px;padding-right:40px;animation:fadeIn 0.8s ease}
+.hero-left h1{font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero-left p{font-size:16px;color:#ccc;line-height:1.7;margin-bottom:32px}
+.btn-sign{display:block;width:100%;max-width:400px;padding:16px;background:#fff;color:#000;font-size:16px;font-weight:700;border:none;border-radius:8px;cursor:pointer;margin-bottom:16px;transition:background 0.2s,transform 0.2s;text-align:center;text-decoration:none}
+.btn-sign:hover{background:#e8e8e8;transform:translateY(-2px)}
+.or-div{display:flex;align-items:center;gap:12px;max-width:400px;margin-bottom:16px;color:#888;font-size:13px}
+.or-div::before,.or-div::after{content:'';flex:1;height:1px;background:#333}
+.btn-free{display:block;width:100%;max-width:400px;padding:16px;background:transparent;color:#fff;font-size:16px;font-weight:700;border:2px solid #fff;border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none}
+.btn-free:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px)}
+.hero-note{font-size:12px;color:#888;margin-top:12px;max-width:400px}
+.hero-right{flex:1;min-width:280px;animation:fadeIn 1s 0.3s ease both}
+.hero-right img{width:100%;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,0.5)}
+.benefits{background:#111;padding:60px 5%}
+.benefits h2{text-align:center;font-size:30px;font-weight:800;margin-bottom:40px}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.benefit-item{text-align:center;padding:30px 20px;background:#1a1a2e;border-radius:12px;border:1px solid #2a2a3e;transition:transform 0.3s,box-shadow 0.3s}
+.benefit-item:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,168,225,0.15)}
+.benefit-img{width:80px;height:80px;object-fit:contain;margin:0 auto 16px;display:block;filter:brightness(1.2)}
+.benefit-item h3{font-size:18px;margin-bottom:10px}
+.benefit-item p{font-size:13px;color:#aaa;line-height:1.6}
+.prime-footer{background:#0f171e;padding:40px 5%;border-top:1px solid #222;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.prime-footer img{height:36px;filter:brightness(0) invert(1)}
+.prime-footer-links{display:flex;flex-wrap:wrap;gap:20px}
+.prime-footer-links a{color:#aaa;font-size:13px;text-decoration:none}
+.prime-footer-links a:hover{color:#fff}
+.prime-footer p{font-size:12px;color:#666;width:100%;text-align:center}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hero{padding:40px 5%}.hero-left{padding-right:0;margin-bottom:30px}.hero-right{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-brand">prime video</span>
+  <select class="nav-select">
+    <option>English</option><option>Urdu</option><option>Arabic</option><option>French</option>
+  </select>
+</nav>
+<div class="hero">
+  <div class="hero-left">
+    <h1>Welcome to Prime Video</h1>
+    <p>Enjoy exclusive Amazon Originals as well as popular movies and TV shows. Join Prime Video now for USD 5.99 per month. Cancel anytime.</p>
+    <a href="#" class="btn-sign">Prime Video Member? Sign in</a>
+    <div class="or-div">or</div>
+    <a href="#" class="btn-free">Start your free trial*</a>
+    <p class="hero-note">Membership renews at USD 5.99/month after trial.</p>
+  </div>
+  <div class="hero-right">
+    <img src="https://variety.com/wp-content/uploads/2018/04/amazon-prime.jpg?w=942&h=530&crop=1" alt="Movies"/>
+  </div>
+</div>
+<div class="benefits">
+  <h2>Included with Prime</h2>
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=200&q=80" alt="Devices"/>
+      <h3>Watch anywhere</h3>
+      <p>Watch from web or app on phone, tablet, or Smart TV — on up to 3 devices at once.</p>
+    </div>
+    <div class="benefit-item">
+      <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&q=80" alt="Download"/>
+      <h3>Download &amp; go</h3>
+      <p>Watch offline on the Prime Video app when you download titles to your device.</p>
+    </div>
+    <div class="benefit-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="Data Saver"/>
+      <h3>Data saver</h3>
+      <p>Control data usage while downloading and watching videos on select phones or tablets.</p>
+    </div>
+  </div>
+</div>
+<footer class="prime-footer">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Amazon_Prime_Video_logo.svg" alt="Prime Video"/>
+  <div class="prime-footer-links">
+    <a href="#">Terms and Privacy Notice</a>
+    <a href="#">Send us feedback</a>
+    <a href="#">Help</a>
+  </div>
+  <p>© 1996–2025, Amazon.com, Inc. or its affiliates</p>
+</footer>
+</body>
+</html>`; }
+
+/* ══ INSTAGRAM ══ */
+function getInstagram() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Instagram · Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;gap:32px}
+.phone-wrap{width:380px;flex-shrink:0;animation:slideIn 0.7s ease}
+.phone-wrap img{width:100%;display:block}
+.login-box{width:350px;flex-shrink:0;animation:slideIn 0.7s 0.15s ease both}
+.card{background:#fff;border:1px solid #dbdbdb;border-radius:4px;padding:40px 40px 24px;text-align:center;margin-bottom:10px}
+.logo{margin-bottom:28px}
+.logo img{height:52px}
+.inp{width:100%;background:#fafafa;border:1px solid #dbdbdb;border-radius:6px;padding:9px 8px;font-size:12px;margin-bottom:6px;outline:none;transition:border 0.2s}
+.inp:focus{border-color:#aaa}
+.login-btn{width:100%;background:#0095f6;color:#fff;border:none;border-radius:8px;padding:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px;margin-bottom:16px;transition:background 0.2s,transform 0.2s}
+.login-btn:hover{background:#1877f2;transform:translateY(-1px)}
+.or-row{display:flex;align-items:center;gap:18px;margin:12px 0;color:#aaa;font-size:13px;font-weight:600}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:#dbdbdb}
+.fb-login{display:flex;align-items:center;justify-content:center;gap:8px;color:#385185;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:16px}
+.fb-login svg{width:16px}
+.forgot{font-size:12px;color:#00376b;margin-top:8px;cursor:pointer}
+.signup-card{background:#fff;border:1px solid #dbdbdb;border-radius:4px;padding:20px;text-align:center;font-size:14px;margin-bottom:16px}
+.signup-card a{color:#0095f6;font-weight:600;text-decoration:none}
+.app-links{text-align:center;margin-bottom:20px;font-size:13px;color:#262626}
+.app-links p{margin-bottom:10px}
+.app-links img{height:40px;margin:3px}
+footer{background:#fafafa;border-top:1px solid #dbdbdb;padding:16px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:10px}
+.foot-links a{font-size:12px;color:#737373;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-bottom{text-align:center;font-size:12px;color:#737373}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:768px){.phone-wrap{display:none}.login-box{width:100%;max-width:350px}}
+</style>
+</head>
+<body>
+<div class="main">
+  <div class="phone-wrap">
+    <img src="https://static.cdninstagram.com/rsrc.php/yN/r/-erGonz07kB.webp" alt="Instagram App" style="border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,0.15)"/>
+  </div>
+  <div class="login-box">
+    <div class="card">
+      <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Instagram_logo.svg/640px-Instagram_logo.svg.png" alt="Instagram"/></div>
+      <input class="inp" type="text" placeholder="Phone number, username, or email"/>
+      <input class="inp" type="password" placeholder="Password"/>
+      <button class="login-btn">Log in</button>
+      <div class="or-row">OR</div>
+      <div class="fb-login">
+        <svg viewBox="0 0 24 24" fill="#385185"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Log in with Facebook
+      </div>
+      <a class="forgot" href="#">Forgot password?</a>
+    </div>
+    <div class="signup-card">Don't have an account? <a href="#">Sign up</a></div>
+    <div class="app-links">
+      <p>Get the app.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/640px-Download_on_the_App_Store_Badge.svg.png" alt="App Store"/>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/640px-Google_Play_Store_badge_EN.svg.png" alt="Google Play"/>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="foot-links">
+    <a href="#">Meta</a><a href="#">About</a><a href="#">Blog</a><a href="#">Jobs</a><a href="#">Help</a>
+    <a href="#">API</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Locations</a>
+    <a href="#">Instagram Lite</a><a href="#">Threads</a><a href="#">Meta Verified</a>
+  </div>
+  <div class="foot-bottom">
+    <select style="background:none;border:none;font-size:12px;color:#737373;cursor:pointer"><option>English</option><option>Urdu</option><option>Arabic</option></select>
+    &nbsp;© 2025 Instagram from Meta
+  </div>
+</footer>
+</body>
+</html>`; }
+
+/* ══ TWITTER ══ */
+function getTwitter() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Twitter / X</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#000;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.page{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.container{text-align:center;width:100%;max-width:380px;animation:fadeUp 0.6s ease}
+.x-logo{font-size:46px;font-weight:900;margin-bottom:32px;display:inline-block}
+h2{font-size:28px;font-weight:800;margin-bottom:28px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#000;border:none;border-radius:50px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;transition:background 0.2s,transform 0.2s}
+.social-btn:hover{background:#e6e6e6;transform:scale(1.02)}
+.social-btn img{width:20px;height:20px}
+.or-row{display:flex;align-items:center;gap:10px;margin:16px 0;color:#555;font-size:13px}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:#2f3336}
+.create-btn{width:100%;background:#1d9bf0;color:#fff;border:none;border-radius:50px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:16px;transition:background 0.2s}
+.create-btn:hover{background:#1a8cd8}
+.terms{font-size:11px;color:#71767b;max-width:300px;margin:0 auto 24px;line-height:1.5}
+.terms a{color:#1d9bf0;text-decoration:none}
+.sign-in-area h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.outline-btn{width:100%;background:transparent;color:#1d9bf0;border:1px solid #536471;border-radius:50px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;transition:all 0.2s}
+.outline-btn:hover{background:rgba(29,155,240,0.1)}
+.grok-btn{width:100%;background:transparent;color:#fff;border:1px solid #536471;border-radius:50px;padding:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.grok-btn:hover{background:rgba(255,255,255,0.06)}
+footer{background:#000;border-top:1px solid #2f3336;padding:16px 20px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;list-style:none}
+.foot li a{color:#71767b;font-size:12px;text-decoration:none}
+.foot li a:hover{color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="container">
+    <div class="x-logo">𝕏</div>
+    <h2>Create an account</h2>
+    <button class="social-btn">
+      <img src="https://www.svgrepo.com/show/303108/google-icon-logo.svg" alt="Google"/>
+      Sign up with Google
+    </button>
+    <button class="social-btn">
+      <img src="https://www.svgrepo.com/show/369335/apple.svg" alt="Apple"/>
+      Sign up with Apple
+    </button>
+    <div class="or-row">or</div>
+    <button class="create-btn">Create account</button>
+    <p class="terms">By signing up, you agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>, including <a href="#">Cookie Use.</a></p>
+    <div class="sign-in-area">
+      <h3>Already have an account?</h3>
+      <button class="outline-btn">Sign in</button>
+      <button class="grok-btn">Get Grok</button>
+    </div>
+  </div>
+</div>
+<footer>
+  <ul class="foot">
+    <li><a href="#">About</a></li><li><a href="#">Get the X app</a></li><li><a href="#">Get the Grok app</a></li>
+    <li><a href="#">Careers</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Cookie Policy</a></li><li><a href="#">Developers</a></li><li><a href="#">Advertising</a></li>
+    <li><a href="#">Settings</a></li><li><a href="#">© 2025 X Corp.</a></li>
+  </ul>
+</footer>
+</body>
+</html>`; }
+
+/* ══ WHATSAPP ══ */
+function getWhatsApp() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WhatsApp Web</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f5;min-height:100vh}
+header{background:#fff;padding:12px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.1);display:flex;align-items:center}
+header img{height:36px}
+.main{max-width:860px;margin:40px auto;padding:0 20px}
+.download-card{background:#fff;border-radius:16px;display:flex;align-items:center;gap:20px;padding:24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.06);transition:box-shadow 0.3s,transform 0.3s}
+.download-card:hover{box-shadow:0 6px 20px rgba(0,0,0,0.1);transform:translateY(-2px)}
+.download-card img{width:60px;height:60px;object-fit:contain;border-radius:8px;flex-shrink:0}
+.download-info{flex:1}
+.download-info h2{font-size:17px;font-weight:700;margin-bottom:6px;color:#111}
+.download-info p{font-size:13px;color:#667781;line-height:1.5}
+.dl-btn{background:#25d366;color:#fff;border:none;padding:10px 24px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 0.2s,transform 0.2s;flex-shrink:0}
+.dl-btn:hover{background:#1da851;transform:scale(1.04)}
+.qr-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 2px 10px rgba(0,0,0,0.06);margin-bottom:20px}
+.qr-card h1{font-size:24px;font-weight:700;color:#111;margin-bottom:24px}
+.qr-inner{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.steps{flex:1;min-width:200px}
+.steps ol{padding-left:20px}
+.steps li{font-size:15px;color:#333;padding:8px 0;line-height:1.5;border-bottom:1px solid #f5f5f5}
+.steps li:last-child{border-bottom:none}
+.qr-box{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr-img{width:160px;height:160px;border-radius:8px;border:4px solid #25d366;padding:8px;background:#fff}
+.qr-label{font-size:12px;color:#667781;text-align:center}
+.stay-logged{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:#333}
+.stay-logged input{accent-color:#25d366;width:16px;height:16px}
+.bottom{text-align:center;padding:20px 0 40px;font-size:15px;color:#333}
+.bottom a{color:#25d366;text-decoration:none;font-weight:600}
+.encrypted{text-align:center;font-size:13px;color:#8696a0;padding-bottom:24px;display:flex;align-items:center;justify-content:center;gap:6px}
+@media(max-width:600px){.download-card{flex-wrap:wrap}.dl-btn{width:100%}.qr-inner{flex-direction:column;align-items:center}.qr-box{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"/>
+</header>
+<div class="main">
+  <div class="download-card">
+    <img src="https://images.unsplash.com/photo-1633613286991-611fe299c4be?w=200&q=80" alt="WhatsApp Windows" style="border-radius:12px"/>
+    <div class="download-info">
+      <h2>Download WhatsApp for Windows</h2>
+      <p>Make calls, share your screen and get a faster experience when you download the Windows App.</p>
+    </div>
+    <button class="dl-btn">Download ↓</button>
+  </div>
+
+  <div class="qr-card">
+    <h1>Steps to log in</h1>
+    <div class="qr-inner">
+      <div class="steps">
+        <ol>
+          <li>Open WhatsApp on your phone</li>
+          <li>On Android tap <strong>Menu</strong> · On iPhone tap <strong>Settings</strong></li>
+          <li>Tap <strong>Linked devices</strong>, then <strong>Link device</strong></li>
+          <li>Scan the QR code to confirm</li>
+        </ol>
+        <div class="stay-logged">
+          <input type="checkbox" id="stay"/>
+          <label for="stay">Stay logged in on this browser</label>
+        </div>
+      </div>
+      <div class="qr-box">
+        <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=144x144&data=https://web.whatsapp.com" alt="QR Code"/>
+        <p class="qr-label">Scan with WhatsApp</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="bottom">Don't have a WhatsApp account? <a href="https://faq.whatsapp.com/497209988909970" target="_blank">Get started ↗</a></p>
+  <p class="encrypted">🔒 Your personal messages are end-to-end encrypted</p>
+</div>
+</body>
+</html>`; }
+
+/* ══ SHOPPING ══ */
+function getShopping() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>A.Q Shopping Malls</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#333}
+header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#fff;padding:20px 40px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:20px;font-weight:700}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px}
+nav a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+nav a:hover{color:#e94560}
+.hero{position:relative;padding:100px 40px;color:#fff;text-align:center;overflow:hidden;min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1400&q=80') center/cover no-repeat}
+.hero-bg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.55)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,5vw,58px);font-weight:800;margin-bottom:8px;animation:fadeUp 0.7s ease}
+.hero h2{font-size:clamp(16px,2.5vw,26px);font-weight:400;opacity:0.9;margin-bottom:16px;animation:fadeUp 0.7s 0.1s ease both}
+.hero p{font-size:16px;opacity:0.8;margin-bottom:28px;animation:fadeUp 0.7s 0.2s ease both}
+.hero-btn{background:#e94560;color:#fff;padding:14px 36px;font-size:16px;font-weight:700;border:none;border-radius:30px;cursor:pointer;text-decoration:none;transition:all 0.3s;animation:fadeUp 0.7s 0.3s ease both}
+.hero-btn:hover{background:#c73652;transform:scale(1.05);box-shadow:0 10px 30px rgba(233,69,96,0.4)}
+.section{padding:60px 40px}
+.section-title{font-size:28px;font-weight:800;text-align:center;margin-bottom:36px;position:relative}
+.section-title::after{content:'';display:block;width:60px;height:4px;background:#e94560;margin:12px auto 0;border-radius:2px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:10px}
+.shop-card{background:#fff;border-radius:16px;padding:30px 24px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:transform 0.3s,box-shadow 0.3s;border-top:4px solid #e94560}
+.shop-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.15)}
+.shop-card .icon{font-size:40px;margin-bottom:14px}
+.shop-card h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.shop-card p{font-size:14px;color:#666}
+.form-section{background:#fff;padding:60px 40px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto}
+.form-box{background:#f9f9f9;padding:32px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.form-box h2{font-size:22px;font-weight:700;margin-bottom:20px;color:#1a1a2e}
+.form-box input{width:100%;padding:12px 16px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none;transition:border 0.2s}
+.form-box input:focus{border-color:#e94560}
+.form-box button{width:100%;background:#e94560;color:#fff;border:none;padding:13px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:background 0.2s}
+.form-box button:hover{background:#c73652}
+.reviews{background:#f9f9f9;padding:60px 40px}
+.review-card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);max-width:600px;margin:12px auto;border-left:4px solid #e94560;font-size:15px;line-height:1.6}
+footer{background:#1a1a2e;color:#fff;text-align:center;padding:20px 40px;font-size:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}.section{padding:40px 20px}.form-section{padding:40px 20px}.header-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>🏬 Shopping Mall Management</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shops">Shops</a></li>
+        <li><a href="#register">Registration</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <h1>A.Q SHOPPING MALLS</h1>
+  <h2>Welcome to the Future of Shopping Malls</h2>
+  <p>Manage shops, tenants, and customers efficiently.</p>
+  <a href="#register" class="hero-btn">Register as Tenant</a>
+</section>
+
+<section class="section" id="shops">
+  <h2 class="section-title">Available Shops</h2>
+  <div class="shop-grid">
+    <div class="shop-card"><div class="icon">👗</div><h3>A.Q Fashions</h3><p>Fashion &amp; Accessories</p></div>
+    <div class="shop-card"><div class="icon">💻</div><h3>A.Q Electronics</h3><p>Electronics &amp; Gadgets</p></div>
+    <div class="shop-card"><div class="icon">🥐</div><h3>A.Q Bakers</h3><p>Food &amp; Bakery</p></div>
+    <div class="shop-card"><div class="icon">📚</div><h3>A.Q Books</h3><p>Books &amp; Stationery</p></div>
+  </div>
+</section>
+
+<section class="form-section" id="register">
+  <div class="form-grid">
+    <div class="form-box">
+      <h2>Tenant Registration</h2>
+      <input type="text" placeholder="Full Name"/>
+      <input type="text" placeholder="Shop Name"/>
+      <input type="email" placeholder="Email"/>
+      <input type="password" placeholder="Password"/>
+      <button>Register</button>
+    </div>
+    <div class="form-box" id="login">
+      <h2>Tenant Login</h2>
+      <input type="email" placeholder="Email"/>
+      <input type="password" placeholder="Password"/>
+      <button>Login</button>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="review-card">⭐⭐⭐⭐⭐ &nbsp;"Great shopping experience!" — <strong>Ali</strong></div>
+  <div class="review-card">⭐⭐⭐⭐⭐ &nbsp;"Amazing discounts and great variety!" — <strong>Fatima</strong></div>
+  <div class="review-card">⭐⭐⭐⭐☆ &nbsp;"Really clean and well-organized mall." — <strong>Usman</strong></div>
+</section>
+
+<footer><p>© 2025 A.Q Shopping Mall Management. All rights reserved.</p></footer>
+</body>
+</html>`; }
+
+/* ══ ULTRAEDIT ══ */
+function getUltraEdit() { return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UltraEdit Download</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#fff;color:#1a1a1a}
+header{padding:16px 40px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.ue-logo img{height:32px}
+nav ul{list-style:none;display:flex;gap:24px;flex-wrap:wrap}
+nav li{font-size:14px;font-weight:500;cursor:pointer;color:#333;transition:color 0.2s}
+nav li:hover{color:#1ca4f0}
+main{padding:60px 80px;text-align:center;background:linear-gradient(to bottom,#fafafa,#fff)}
+main h1{font-size:clamp(22px,3.5vw,38px);font-weight:300;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+main h1 strong{font-weight:800;color:#1ca4f0}
+main h1 img{height:36px}
+main h3{font-weight:300;color:#555;max-width:600px;margin:0 auto 28px;font-size:15px;line-height:1.6}
+.mac-btn{background:#1ca4f0;color:#fff;border:none;padding:12px 28px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-bottom:20px}
+.mac-btn:hover{background:#158fc9;transform:translateY(-2px)}
+.version-note{font-size:13px;color:#666;margin-bottom:40px}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:0 40px 60px;max-width:1100px;margin:0 auto}
+.dl-block{background:#f6f6f7;border:1px solid #e5e5e5;border-radius:8px;padding:24px;text-align:center;transition:transform 0.2s,box-shadow 0.2s}
+.dl-block:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.dl-block h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.dl-block h4{font-size:13px;color:#666;font-weight:400;margin-bottom:16px}
+.dl-block button{background:#049c04;color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:background 0.2s}
+.dl-block button:hover{background:#037203}
+.dark-section{background:#1b1a1a;color:#fff;padding:60px 80px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+.dark-left h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.dark-left p{font-size:14px;color:#aaa;max-width:440px;line-height:1.6}
+.subscribe-box{background:#f0f8ff;border-radius:16px;padding:28px;min-width:260px;text-align:center}
+.subscribe-box h2{font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:16px}
+.subscribe-box input{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:6px;font-size:13px;margin-bottom:10px;outline:none}
+.subscribe-box button{width:100%;background:#1ca4f0;color:#fff;border:none;padding:10px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+.info-section{background:#1b1a1a;padding:0 80px 40px;color:#aaa;font-size:14px;line-height:1.7}
+.info-section h2{color:#fff;font-size:18px;margin:0 0 10px}
+.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;padding:40px 80px;background:#fff;border-top:1px solid #e5e5e5;font-size:13px}
+.footer-cols strong{display:block;margin-bottom:10px;font-size:14px;color:#1a1a1a}
+.footer-cols li{list-style:none;padding:3px 0;color:#555;cursor:pointer;transition:color 0.2s}
+.footer-cols li:hover{color:#1ca4f0}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 80px;background:#fff;border-top:1px solid #e5e5e5;font-size:12px;color:#888}
+.social-row{display:flex;gap:10px}
+.social-row a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:#f5f5f5;border-radius:50%;text-decoration:none;font-size:13px;transition:background 0.2s}
+.social-row a:hover{background:#e0e0e0}
+@media(max-width:700px){main{padding:40px 20px}header{flex-direction:column;gap:10px;align-items:flex-start}.dl-grid{padding:0 16px 40px}.dark-section{padding:40px 20px}.footer-cols{padding:30px 20px}.footer-bottom{padding:16px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ue-logo"><img src="https://www.ultraedit.com/wp-content/uploads/2023/01/UE-Logo-1.webp" alt="UltraEdit"/></div>
+  <nav><ul>
+    <li>Products</li><li>Pricing</li><li>Resources</li><li>About Us</li><li>Security</li>
+  </ul></nav>
+</header>
+<main>
+  <h1>Download &nbsp;<strong>UltraEdit</strong>&nbsp; for Windows &nbsp;<img src="https://www.ultraedit.com/wp-content/uploads/2022/10/Reviews.png" alt="⭐4.5"/></h1>
+  <h3>Download and try UltraEdit before you buy it! This download includes the full Windows version of our powerful text editor.</h3>
+  <button class="mac-btn">Download Mac or Linux Version</button>
+  <p class="version-note">⬇️ Download UltraEdit &nbsp;<small>v2024 (released 2024-04-19) | Hotfix available</small></p>
+</main>
+<div class="dl-grid">
+  <div class="dl-block"><h3>English</h3><h4>&nbsp;</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>Deutsch</h3><h4>German</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>Italiano</h3><h4>Italian</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>Español</h3><h4>Spanish</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>Français</h3><h4>French</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>Português</h3><h4>Brazilian Portuguese</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>日本語</h3><h4>Japanese</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>한국어</h3><h4>Korean</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>中文</h3><h4>Chinese Simplified</h4><button>Download 64-bit</button></div>
+  <div class="dl-block"><h3>中文</h3><h4>Traditional Chinese</h4><button>Download 64-bit</button></div>
+</div>
+<div class="dark-section">
+  <div class="dark-left">
+    <h3>Join the UltraEdit Newsletter</h3>
+    <p>Sign up and receive emails for the latest news, blogs, and special deals on UltraEdit.</p>
+  </div>
+  <div class="subscribe-box">
+    <h2>Subscribe to our emails</h2>
+    <input type="email" placeholder="Enter email address"/>
+    <button>SIGN UP</button>
+  </div>
+</div>
+<div class="info-section">
+  <h2>EXE or MSI?</h2>
+  <p>The EXE builds are preferred for most users running Windows 8.1+. MSI builds are available for bulk/silent deployments (GPO, SCCM, etc.).</p>
+  <h2 style="margin-top:20px">Free trial period</h2>
+  <p>Comes with a fully functional 30-day free trial. After expiry, a license is required to continue use.</p>
+</div>
+<div class="footer-cols">
+  <div><strong>What's your language?</strong><ul><li>Code editor (General)</li><li>Text editor</li><li>Hex/Binary</li><li>HTML</li><li>CSS</li><li>C++</li><li>PHP</li><li>XML</li></ul></div>
+  <div><strong>What type of user are you?</strong><ul><li>Programmer/Developer</li><li>Web Developer</li><li>Database Manager</li><li>System Administrator</li><li>Technical Writer</li></ul></div>
+  <div><strong>General</strong><ul><li>Contact</li><li>License Agreement</li><li>Privacy Policy</li><li>Sitemap</li><li>Legal</li></ul></div>
+  <div><strong>Subscribe to Newsletter</strong><p style="font-size:13px;color:#666;margin-bottom:10px">Get the latest news on new releases and developments.</p><input type="email" placeholder="Enter email address..." style="width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;margin-bottom:8px"/><button style="width:100%;background:#1ca4f0;color:#fff;border:none;padding:8px;border-radius:4px;font-size:12px;cursor:pointer">SUBSCRIBE</button></div>
+</div>
+<div class="footer-bottom">
+  <img src="https://www.ultraedit.com/wp-content/uploads/2023/01/UE-Logo-1.webp" alt="UE" style="height:24px"/>
+  <small>© 2024 UltraEdit. All rights reserved</small>
+  <div class="social-row">
+    <a href="#" title="Twitter">𝕏</a>
+    <a href="#" title="GitHub">⚙</a>
+    <a href="#" title="YouTube">▶</a>
+    <a href="#" title="Facebook">f</a>
+    <a href="#" title="LinkedIn">in</a>
+  </div>
+</div>
+</body>
+</html>`; }
+</script>
+</body>
+</html>
